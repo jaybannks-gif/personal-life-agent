@@ -128,9 +128,36 @@ python agent.py                  # auto-detect the mode from the current UK time
 python agent.py --mode morning   # force a mode (morning | midday | evening) to test
 ```
 
-Because the tools are stubs, the briefing will note that data sources aren't
-available yet — but you'll see the **whole loop work**: Claude reasoning,
-calling tools, and assembling a briefing.
+Most tools are still stubs, so the briefing will note those sources aren't
+available yet — but **Gmail is real** once you connect it (below), and either
+way you'll see the **whole loop work**: Claude reasoning, calling tools, and
+assembling a briefing.
+
+### Connect your Gmail accounts (one-time)
+
+The email tool reads your two inboxes with **read-only** access (it can never
+send or delete). To set it up:
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/), create a
+   project, enable the **Gmail API**, and create an **OAuth client ID** of type
+   *Desktop app*. Download its JSON and save it as `credentials.json` in the
+   project root.
+2. Connect each account — a browser window opens for you to log in and approve:
+
+   ```bash
+   python -m tools.google_auth personal
+   python -m tools.google_auth work
+   ```
+
+   This saves `token_personal.json` and `token_work.json`. Those files and
+   `credentials.json` are git-ignored, so they're never committed.
+3. Test the email tool on its own, without involving the AI:
+
+   ```bash
+   python -m tools.gmail_tool
+   ```
+
+   You should see a few recent messages from each inbox.
 
 ---
 
@@ -139,7 +166,8 @@ calling tools, and assembling a briefing.
 - [x] Project structure, config, and the three briefing modes
 - [x] The ReAct agent loop + time-based mode selection
 - [x] Tool stubs (schemas defined, handlers return placeholders)
-- [ ] Real integrations: Gmail ×2, Calendar, tasks, weather, news, sport, events
+- [x] Real integration: **Gmail ×2** (read-only) — see "Connect your Gmail accounts"
+- [ ] Real integrations: Calendar, tasks, weather, news, sport, events
 - [ ] Real delivery (push notification / email / messaging)
 - [ ] Scheduling (cron / cloud scheduler to fire at 07:00, 13:00, 18:00)
 ```

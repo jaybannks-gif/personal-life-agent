@@ -31,9 +31,18 @@ MAX_TOKENS = 16_000
 MAX_AGENT_ITERATIONS = 10
 
 # --- Accounts we pull from ----------------------------------------------------
-# Just *labels* here. The actual credentials for each account are resolved from
-# the environment inside the Gmail tool when we build the real integration.
+# Just *labels* here. Each label gets its own saved Google login (token file),
+# so the two inboxes stay separate. See tools/google_auth.py.
 GMAIL_ACCOUNTS = ["personal", "work"]
+
+# --- Google sign-in (Gmail now; Calendar + Tasks reuse this later) ------------
+# One OAuth "client secrets" file, downloaded once from Google Cloud Console.
+GOOGLE_CLIENT_SECRETS = os.environ.get("GOOGLE_CLIENT_SECRETS", "credentials.json")
+# Folder where each account's saved login token is cached (one file per account:
+# token_personal.json, token_work.json). Kept out of git by .gitignore.
+GOOGLE_TOKEN_DIR = os.environ.get("GOOGLE_TOKEN_DIR", ".")
+# Read-only access — the agent only ever *reads* mail, never sends or deletes.
+GMAIL_SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 
 # --- Daily schedule (UK time) -------------------------------------------------
 # Documentation for you + whatever scheduler you use (cron, systemd timer, a
