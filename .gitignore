@@ -1,0 +1,45 @@
+# =============================================================================
+# Secrets — NEVER commit these. This is the whole reason the file exists.
+# (Note: git .gitignore does NOT support inline comments, so every comment
+#  lives on its own line.)
+# =============================================================================
+.env
+.env.*
+# ...but DO keep the safe-to-share template:
+!.env.example
+*.key
+*.pem
+# Google OAuth client secrets:
+credentials.json
+client_secret*.json
+# Google OAuth saved tokens:
+token.json
+*token*.json
+
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.Python
+build/
+dist/
+
+# =============================================================================
+# Tooling / editors / OS
+# =============================================================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+
+# =============================================================================
+# Local logs / data
+# =============================================================================
+*.log

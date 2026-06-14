@@ -1,0 +1,23 @@
+# Python 3.10+ required.
+#
+# Versions are left unpinned for now so you get current releases while we build.
+# Once the integrations are working, pin exact versions (pip freeze) for
+# reproducible installs.
+
+# --- Core: the agent itself ---------------------------------------------------
+anthropic            # Claude API client — the agent's "brain"
+python-dotenv        # Loads secrets from a local .env file at startup
+
+# --- Google: Gmail (x2 accounts) + Calendar + Tasks ---------------------------
+# Needed when we wire up the email / calendar / reminders tools.
+google-api-python-client
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+
+# --- HTTP client for the open-web tools: weather, news, sport, local events ---
+requests
+
+# --- Timezone data for Europe/London. The stdlib `zoneinfo` module needs this
+#     on some systems (notably Windows). Harmless to include everywhere. -------
+tzdata
